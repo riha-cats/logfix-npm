@@ -1,0 +1,55 @@
+{
+  "name": "@rihacats/logfix",
+  "version": "1.0.0",
+  "description": "LogFix Node.js SDK — 에러 추적 SDK",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build":         "tsc",
+    "dev":           "tsc --watch",
+    "clean":         "rm -rf dist",
+    "test":          "jest",
+    "test:watch":    "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:run":      "npx ts-node test.ts"
+  },
+  "keywords": ["error", "tracking", "logging", "monitoring", "sdk"],
+  "author": "LogFix Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest":    "^29.5.0",
+    "@types/node":    "^20.0.0",
+    "jest":           "^29.5.0",
+    "ts-jest":        "^29.1.0",
+    "ts-node":        "^10.9.0",
+    "typescript":     "^5.3.0"
+  },
+  "peerDependencies": {
+    "express": ">=4.0.0",
+    "fastify": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": { "optional": true },
+    "fastify": { "optional": true }
+  },
+  "jest": {
+    "preset":              "ts-jest",
+    "testEnvironment":     "node",
+    "testMatch":           ["**/tests/**/*.test.ts"],
+    "clearMocks":          true,
+    "collectCoverageFrom": ["src/**/*.ts", "!src/**/*.d.ts"],
+    "coverageReporters":   ["text", "lcov"]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url":  "https://github.com/logfix/logfix-node"
+  }
+}
